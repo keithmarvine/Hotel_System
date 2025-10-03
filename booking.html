@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book with Us | House of Luxury</title>
+    <link rel="icon" type="image/x-icon" href="/img/hotel.png">
+    <link rel="stylesheet" href="Bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg bg-light shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <img src="logo/House of Luxury.png" alt="House of Luxury" width="60" height="60"> House of Luxury
+            </a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="AllHotels.html">Hotels</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="booking.html">Booking</a></li>
+                    <li class="nav-item"><a class="nav-link" href="ContactUs.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Booking Form Section -->
+    <div class="container py-5">
+        <h2 class="text-center mb-4">Book Your Stay</h2>
+        <p class="text-center text-muted mb-5">Fill out the form below to confirm your reservation at House of Luxury.</p>
+        
+        <form class="row g-3 shadow p-4 rounded bg-white">
+            <!-- Guest Information -->
+            <div class="col-md-6">
+                <label for="fullName" class="form-label">Full Name</label>
+                <input type="text" class="form-control" id="fullName" placeholder="John Doe" required>
+            </div>
+            <div class="col-md-6">
+                <label for="email" class="form-label">Email Address</label>
+                <input type="email" class="form-control" id="email" placeholder="you@example.com" required>
+            </div>
+            <div class="col-md-6">
+                <label for="phone" class="form-label">Phone Number</label>
+                <input type="tel" class="form-control" id="phone" placeholder="+1 234 567 890" required>
+            </div>
+
+            <!-- Dates -->
+            <div class="col-md-3">
+                <label for="checkin" class="form-label">Check-in</label>
+                <input type="date" class="form-control" id="checkin" required>
+            </div>
+            <div class="col-md-3">
+                <label for="checkout" class="form-label">Check-out</label>
+                <input type="date" class="form-control" id="checkout" required>
+            </div>
+
+            <!-- Guests and Room Selection -->
+            <div class="col-md-3">
+                <label for="guests" class="form-label">Guests</label>
+                <select id="guests" class="form-select" required>
+                    <option value="" selected disabled>Select</option>
+                    <option>1 Guest</option>
+                    <option>2 Guests</option>
+                    <option>3 Guests</option>
+                    <option>4+ Guests</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label for="roomType" class="form-label">Room Type</label>
+                <select id="roomType" class="form-select" required>
+                    <option value="" selected disabled>Choose</option>
+                    <option>Standard Room</option>
+                    <option>Deluxe Suite</option>
+                    <option>Family Room</option>
+                    <option>Penthouse</option>
+                </select>
+            </div>
+
+            <!-- Special Requests -->
+            <div class="col-12">
+                <label for="requests" class="form-label">Special Requests</label>
+                <textarea class="form-control" id="requests" rows="3" placeholder="Any preferences or notes for your stay..."></textarea>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="col-12 text-center">
+                <button type="submit" class="btn btn-dark btn-lg px-5">Confirm Booking</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-light text-center py-3 mt-5 border-top">
+        <p class="mb-0 text-muted">© 2025 House of Luxury, Inc. All rights reserved.</p>
+    </footer>
+
+    <script src="Bootstrap/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

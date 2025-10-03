@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>House of Luxury</title>
+    <meta charset="UTF-8">
+    <meta name="description" content="House of Luxury Hotel Booking App - Kenya">
+    <meta name="author" content="Akshat Dwivedi">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="icon" type="image/x-icon" href="/img/hotel.png">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        body {
+            background-color: #f8f9fa;
+        }
+        .navbar {
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .search-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+        }
+        .search-section input, .search-section button {
+            border-radius: 8px;
+        }
+        .filter-col {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .hotel-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s;
+        }
+        .hotel-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .main-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        .side-img {
+            width: 100%;
+            height: 75px;
+            object-fit: cover;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+        .side-img:hover {
+            opacity: 0.8;
+        }
+        .price-tag {
+            color: #2ecc71;
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+        .btn-custom {
+            border-radius: 8px;
+            padding: 0.5rem 1.5rem;
+            font-weight: 600;
+        }
+        .badge-rating {
+            background: #2ecc71;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+        }
+        @media (max-width: 768px) {
+            .filter-col {
+                margin-bottom: 1rem;
+            }
+            .container-side {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="px-2">
+        <nav class="navbar sticky-top navbar-expand-lg bg-white">
+             <div class="container-fluid">
+                <a class="navbar-brand" href="index.html"><img src="logo/House of Luxury.png" height="100px" width="100px" alt="House of Luxury Logo"></a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav me-auto ms-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="AllHotels.html">All Hotels</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#destinations">Popular Destinations</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#contact">Contact</a>
+                        </li>
+                    </ul>
+                    <ul class="d-flex">
+                        <a class="btn btn-outline-primary btn-custom" href="Login.html">Login</a>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <div class="container-fluid">
+            <div class="search-section">
+                <div class="row justify-content-center align-items-center g-3">
+                    <div class="col-md-3">
+                        <input type="text" class="form-control" placeholder="Nairobi, Mombasa, Kisumu..." />
+                    </div>
+                    <div class="col-md-2">
+                        <input type="date" class="form-control" placeholder="Check-in date" />
+                    </div>
+                    <div class="col-md-2">
+                        <input type="date" class="form-control" placeholder="Check-out date" />
+                    </div>
+                    <div class="col-md-3">
+                        <select class="form-select">
+                            <option>1 Guest</option>
+                            <option>2 Guests</option>
+                            <option>3 Guests</option>
+                            <option>4+ Guests</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <button class="btn btn-light btn-custom w-100" type="submit">Search</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="container-fluid mt-3">
+            <div class="row">
+                <div class="col-lg-3 col-md-4 mb-3">
+                    <div class="filter-col">
+                        <h4 class="mb-3">Filters</h4>
+                        <div class="d-flex justify-content-between mb-3">
+                            <span class="fw-bold">Price Range</span>
+                            <a href="#" class="text-danger text-decoration-none small">Clear All</a>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col-6">
+                                <input class="form-control form-control-sm" type="number" placeholder="Min (KSh)" />
+                            </div>
+                            <div class="col-6">
+                                <input class="form-control form-control-sm" type="number" placeholder="Max (KSh)" />
+                            </div>
+                        </div>
+
+                        <div class="mb-3 border-bottom pb-3">
+                            <p class="fw-bold mb-2">Room Categories</p>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="budget">
+                                <label class="form-check-label" for="budget">Budget Rooms</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="standard">
+                                <label class="form-check-label" for="standard">Standard Rooms</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="deluxe">
+                                <label class="form-check-label" for="deluxe">Deluxe Rooms</label>
+                            </div>
+                        </div>
+
+                        <div class="mb-3 border-bottom pb-3">
+                            <p class="fw-bold mb-2">Accommodation Type</p>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="hotel">
+                                <label class="form-check-label" for="hotel">Hotel</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="guesthouse">
+                                <label class="form-check-label" for="guesthouse">Guest House</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="resort">
+                                <label class="form-check-label" for="resort">Resort</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="lodge">
+                                <label class="form-check-label" for="lodge">Safari Lodge</label>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <p class="fw-bold mb-2">Amenities</p>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="wifi">
+                                <label class="form-check-label" for="wifi">Free WiFi</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="parking">
+                                <label class="form-check-label" for="parking">Free Parking</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="pool">
+                                <label class="form-check-label" for="pool">Swimming Pool</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="restaurant">
+                                <label class="form-check-label" for="restaurant">Restaurant</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="mpesa">
+                                <label class="form-check-label" for="mpesa">M-PESA Payment</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-9 col-md-8">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5>6 Hotels in Nairobi</h5>
+                        <select class="form-select w-auto">
+                            <option>Sort by: Recommended</option>
+                            <option>Price: Low to High</option>
+                            <option>Price: High to Low</option>
+                            <option>Rating</option>
+                        </select>
+                    </div>
+
+                    <div class="hotel-card" id="card1">
+                        <div class="row g-0">
+                            <div class="col-md-7">
+                                <div class="row g-2 p-2">
+                                    <div class="col-9">
+                                        <img src="img/images (1).jpeg" class="main-image" style="border-radius: 10px;" alt="Hotel" />
+                                    </div>
+                                    <div class="col-3 container-side">
+                                        <img src="img/images (1).jpeg" class="side-img mb-2" style="border-radius: 8px;" alt="View 1" />
+                                        <img src="img/images.jpeg" class="side-img mb-2" style="border-radius: 8px;" alt="View 2" />
+                                        <img src="img/homestay-hotel.jpg" class="side-img" style="border-radius: 8px;" alt="View 3" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-5 d-flex flex-column p-3">
+                                <h5 class="fw-bold">Sarova Stanley Hotel</h5>
+                                <p class="text-muted small mb-2">Kimathi Street, Nairobi CBD</p>
+                                <div class="mb-2">
+                                    <span class="badge badge-rating text-white">4.5 ★</span>
+                                    <span class="text-muted small ms-2">(243 reviews)</span>
+                                </div>
+                                <div class="mt-auto">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <div class="price-tag">KSh 15,000</div>
+                                            <small class="text-muted">per night</small>
+                                        </div>
+                                        <div>
+                                            <button class="btn btn-outline-primary btn-sm me-2">View Details</button>
+                                            <button class="btn btn-primary btn-sm">Book Now</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hotel-card" id="card2">
+                        <div class="row g-0">
+                            <div class="col-md-7">
+                                <div class="row g-2 p-2">
+                                    <div class="col-9">
+                                        <img src="img/images.jpeg" class="main-image" style="border-radius: 10px;" alt="Hotel" />
+                                    </div>
+                                    <div class="col-3 container-side">
+                                        <img src="img/images (1).jpeg" class="side-img mb-2" style="border-radius: 8px;" alt="View 1" />
+                                        <img src="img/images.jpeg" class="side-img mb-2" style="border-radius: 8px;" alt="View 2" />
+                                        <img src="img/homestay-hotel.jpg" class="side-img" style="border-radius: 8px;" alt="View 3" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-5 d-flex flex-column p-3">
+                                <h5 class="fw-bold">Nairobi Serena Hotel</h5>
+                                <p class="text-muted small mb-2">Central Park, Nairobi</p>
+                                <div class="mb-2">
+                                    <span class="badge badge-rating text-white">4.7 ★</span>
+                                    <span class="text-muted small ms-2">(412 reviews)</span>
+                                </div>
+                                <div class="mt-auto">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <div>
+                                            <div class="price-tag">KSh 18,500</div>
+                                            <small class="text-muted">per night</small>
+                                        </div>
+                                        <div>
+                                            <button class="btn btn-outline-primary btn-sm me-2">View Details</button>
+                                            <button class="btn btn-primary btn-sm">Book Now</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="py-4 mt-5 border-top">
+            <div class="row">
+                <div class="col-md-6 text-end">
+                    <p class="text-muted">© 2025 House of Luxury Kenya, Inc</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        const setImageMain = (cardID, newImageSrc) => {
+            const mainImage = document.querySelector(`#${cardID} .main-image`);
+            if (mainImage) {
+                mainImage.src = newImageSrc;
+            }
+        };
+
+        document.querySelectorAll('.side-img').forEach(sideImage => {
+            sideImage.addEventListener('click', function () {
+                const cardID = this.closest('.hotel-card').id;
+                const newImageSrc = this.src;
+                setImageMain(cardID, newImageSrc);
+            });
+        });
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

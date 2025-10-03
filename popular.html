@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Popular Destinations - House of Luxury</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="icon" type="image/x-icon" href="/img/hotel.png">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        body {
+            background-color: #f8f9fa;
+        }
+        .navbar {
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+        }
+        .hero-section h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        .destination-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-bottom: 2rem;
+            height: 100%;
+        }
+        .destination-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        .destination-img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+        }
+        .destination-content {
+            padding: 1.5rem;
+        }
+        .destination-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+        .destination-subtitle {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        .amenity-badge {
+            background: #e8f4f8;
+            color: #0066cc;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+            display: inline-block;
+        }
+        .btn-explore {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            color: white;
+            padding: 0.6rem 2rem;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: transform 0.3s;
+        }
+        .btn-explore:hover {
+            transform: scale(1.05);
+            color: white;
+        }
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            text-align: center;
+            margin: 3rem 0 2rem 0;
+            color: #333;
+        }
+        .highlight-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 5px;
+        }
+        @media (max-width: 768px) {
+            .hero-section h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar sticky-top navbar-expand-lg bg-white">
+         <div class="container-fluid">
+                <a class="navbar-brand" href="index.html"><img src="logo/House of Luxury.png" height="100px" width="100px" alt="House of Luxury Logo"></a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="AllHotels.html">All Hotels</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="destinations.html">Popular Destinations</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+                <ul class="d-flex">
+                    <a class="btn btn-outline-primary" href="Login.html">Login</a>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="hero-section">
+        <div class="container">
+            <h1>Discover Kenya's Finest Destinations</h1>
+            <p class="lead">From bustling cities to serene beaches and world-class safari experiences</p>
+        </div>
+    </div>
+
+    <div class="container my-5">
+        <h2 class="section-title">Coastal Paradise</h2>
+        <div class="row">
+            <div class="col-lg-6 col-md-6 mb-4">
+                <div class="destination-card">
+                    <img src="img/diani.jpg" alt="Diani Beach" class="destination-img">
+                    <div class="destination-content">
+                        <h3 class="destination-title">Diani Beach</h3>
+                        <p class="destination-subtitle">South Coast, Kwale County</p>
+                        <div class="highlight-box">
+                            <strong>Best Known For:</strong> Pristine white sand beaches, crystal-clear turquoise waters, and world-class diving spots
+                        </div>
+                        <p class="mb-3">One of Africa's premier beach destinations with stunning coral reefs and luxurious beachfront resorts.</p>
+                        <div class="mb-3">
+                            <span class="amenity-badge">🏖️ Beach Resorts</span>
+                            <span class="amenity-badge">🤿 Scuba Diving</span>
+                            <span class="amenity-badge">🐠 Snorkeling</span>
+                            <span class="amenity-badge">🏄 Water Sports</span>
+                            <span class="amenity-badge">🍽️ Seafood Restaurants</span>
+                            <span class="amenity-badge">🌴 Spas & Wellness</span>
+                        </div>
+                        <button class="btn btn-explore">Explore Hotels</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6 col-md-6 mb-4">
+                <div class="destination-card">
+                    <img src="img/mombasa.jpg" alt="Mombasa" class="destination-img">
+                    <div class="destination-content">
+                        <h3 class="destination-title">Mombasa</h3>
+                        <p class="destination-subtitle">Kenya's Coastal Capital</p>
+                        <div class="highlight-box">
+                            <strong>Best Known For:</strong> Historic Fort Jesus, vibrant Old Town, and beautiful beaches
+                        </div>
+                        <p class="mb-3">A perfect blend of history, culture, and coastal beauty with Swahili heritage and modern amenities.</p>
+                        <div class="mb-3">
+                            <span class="amenity-badge">🏰 Historical Sites</span>
+                            <span class="amenity-badge">🏖️ Beaches</span>
+                            <span class="amenity-badge">🍛 Swahili Cuisine</span>
+                            <span class="amenity-badge">🛍️ Shopping</span>
+                            <span class="amenity-badge">🕌 Cultural Tours</span>
+                            <span class="amenity-badge">🎭 Night Life</span>
+                        </div>
+                        <button class="btn btn-explore">Explore Hotels</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title">Safari & Wildlife</h2>
+        <div class="row">
+            <div class="col-lg-6 col-md-6 mb-4">
+                <div class="destination-card">
+                    <img src="https://images.unsplash.com/photo-1516426122078-c23e76319801?w=800" alt="Maasai Mara" class="destination-img">
+                    <div class="destination-content">
+                        <h3 class="destination-title">Maasai Mara National Reserve</h3>
+                        <p class="destination-subtitle">Narok County</p>
+                        <div class="highlight-box">
+                            <strong>Best Known For:</strong> The Great Wildebeest Migration, Big Five game viewing, and luxury safari lodges
+                        </div>
+                        <p class="mb-3">Kenya's most famous wildlife reserve offering unparalleled safari experiences and authentic Maasai cultural encounters.</p>
+                        <div class="mb-3">
+                            <span class="amenity-badge">🦁 Big Five</span>
+                            <span class="amenity-badge">🚙 Game Drives</span>
+                            <span class="amenity-badge">🎈 Hot Air Balloons</span>
+                            <span class="amenity-badge">🏕️ Safari Lodges</span>
+                            <span class="amenity-badge">👥 Cultural Visits</span>
+                            <span class="amenity-badge">📸 Photography Tours</span>
+                        </div>
+                        <button class="btn btn-explore">Explore Lodges</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6 col-md-6 mb-4">
+                <div class="destination-card">
+                    <img src="https://images.unsplash.com/photo-1549366021-9f761d450615?w=800" alt="Amboseli" class="destination-img">
+                    <div class="destination-content">
+                        <h3 class="destination-title">Amboseli National Park</h3>
+                        <p class="destination-subtitle">Kajiado County</p>
+                        <div class="highlight-box">
+                            <strong>Best Known For:</strong> Stunning views of Mount Kilimanjaro and large elephant herds
+                        </div>
+                        <p class="mb-3">Famous for its breathtaking backdrop of Africa's highest peak and incredible wildlife photography opportunities.</p>
+                        <div class="mb-3">
+                            <span class="amenity-badge">🐘 Elephants</span>
+                            <span class="amenity-badge">🏔️ Mt. Kilimanjaro Views</span>
+                            <span class="amenity-badge">🚙 Safari Tours</span>
+                            <span class="amenity-badge">🏕️ Camps & Lodges</span>
+                            <span class="amenity-badge">🦅 Bird Watching</span>
+                            <span class="amenity-badge">📸 Photography</span>
+                        </div>
+                        <button class="btn btn-explore">Explore Lodges</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title">Urban Experiences</h2>
+        <div class="row">
+            <div class="col-lg-6 col-md-6 mb-4">
+                <div class="destination-card">
+                    <img src="https://images.unsplash.com/photo-1611348524140-53c9a25263d6?w=800" alt="Nairobi" class="destination-img">
+                    <div class="destination-content">
+                        <h3 class="destination-title">Nairobi</h3>
+                        <p class="destination-subtitle">The Capital City - "The Green City in the Sun"</p>
+                        <div class="highlight-box">
+                            <strong>Best Known For:</strong> Nairobi National Park, vibrant nightlife, and business hub
+                        </div>
+                        <p class="mb-3">East Africa's most cosmopolitan city offering urban sophistication, wildlife encounters, and cultural diversity.</p>
+                        <div class="mb-3">
+                            <span class="amenity-badge">🦒 Giraffe Centre</span>
+                            <span class="amenity-badge">🏞️ National Park</span>
+                            <span class="amenity-badge">🏛️ Museums</span>
+                            <span class="amenity-badge">🍽️ Fine Dining</span>
+                            <span class="amenity-badge">🛍️ Shopping Malls</span>
+                            <span class="amenity-badge">🎭 Entertainment</span>
+                            <span class="amenity-badge">☕ Coffee Culture</span>
+                        </div>
+                        <button class="btn btn-explore">Explore Hotels</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6 col-md-6 mb-4">
+                <div class="destination-card">
+                    <img src="img/kisumu.png" alt="Kisumu" class="destination-img">
+                    <div class="destination-content">
+                        <h3 class="destination-title">Kisumu</h3>
+                        <p class="destination-subtitle">Lakeside City on Lake Victoria</p>
+                        <div class="highlight-box">
+                            <strong>Best Known For:</strong> Lake Victoria, Impala Sanctuary, and fresh tilapia fish
+                        </div>
+                        <p class="mb-3">Kenya's third-largest city offering waterfront experiences, wildlife, and rich Luo cultural heritage.</p>
+                        <div class="mb-3">
+                            <span class="amenity-badge">🚤 Boat Rides</span>
+                            <span class="amenity-badge">🦌 Impala Park</span>
+                            <span class="amenity-badge">🐟 Fresh Fish</span>
+                            <span class="amenity-badge">🏛️ Museums</span>
+                            <span class="amenity-badge">🎨 Local Markets</span>
+                            <span class="amenity-badge">🌅 Sunset Views</span>
+                        </div>
+                        <button class="btn btn-explore">Explore Hotels</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title">Mountain & Highland Escapes</h2>
+        <div class="row">
+            <div class="col-lg-6 col-md-6 mb-4">
+                <div class="destination-card">
+                    <img src="https://images.unsplash.com/photo-1621414050345-53db43f7e7ab?w=800" alt="Nanyuki" class="destination-img">
+                    <div class="destination-content">
+                        <h3 class="destination-title">Nanyuki & Mount Kenya</h3>
+                        <p class="destination-subtitle">Laikipia County</p>
+                        <div class="highlight-box">
+                            <strong>Best Known For:</strong> Mount Kenya peaks, equator crossing, and exclusive conservancies
+                        </div>
+                        <p class="mb-3">Gateway to Mount Kenya offering mountain trekking, wildlife conservancies, and luxury ranch experiences.</p>
+                        <div class="mb-3">
+                            <span class="amenity-badge">⛰️ Mountain Trekking</span>
+                            <span class="amenity-badge">🌍 Equator Line</span>
+                            <span class="amenity-badge">🦏 Conservancies</span>
+                            <span class="amenity-badge">🏇 Horse Riding</span>
+                            <span class="amenity-badge">🏕️ Luxury Camps</span>
+                            <span class="amenity-badge">🌲 Forest Trails</span>
+                        </div>
+                        <button class="btn btn-explore">Explore Lodges</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6 col-md-6 mb-4">
+                <div class="destination-card">
+                    <img src="https://images.unsplash.com/photo-1564760055775-d63b17a55c44?w=800" alt="Nakuru" class="destination-img">
+                    <div class="destination-content">
+                        <h3 class="destination-title">Lake Nakuru National Park</h3>
+                        <p class="destination-subtitle">Nakuru County</p>
+                        <div class="highlight-box">
+                            <strong>Best Known For:</strong> Flamingos, rhino sanctuary, and scenic lake views
+                        </div>
+                        <p class="mb-3">Famous for its pink flamingo shores and being one of Kenya's best rhino sanctuaries in the Great Rift Valley.</p>
+                        <div class="mb-3">
+                            <span class="amenity-badge">🦩 Flamingos</span>
+                            <span class="amenity-badge">🦏 Rhino Sanctuary</span>
+                            <span class="amenity-badge">🌊 Lake Views</span>
+                            <span class="amenity-badge">🦅 Bird Watching</span>
+                            <span class="amenity-badge">🚙 Game Drives</span>
+                            <span class="amenity-badge">📸 Photography</span>
+                        </div>
+                        <button class="btn btn-explore">Explore Hotels</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title">Hidden Gems</h2>
+        <div class="row">
+            <div class="col-lg-6 col-md-6 mb-4">
+                <div class="destination-card">
+                    <img src="img/lamu.png" alt="Lamu" class="destination-img">
+                    <div class="destination-content">
+                        <h3 class="destination-title">Lamu Island</h3>
+                        <p class="destination-subtitle">UNESCO World Heritage Site</p>
+                        <div class="highlight-box">
+                            <strong>Best Known For:</strong> Ancient Swahili architecture, no cars, donkey transport
+                        </div>
+                        <p class="mb-3">A timeless island where ancient traditions meet pristine beaches, offering an authentic Swahili experience.</p>
+                        <div class="mb-3">
+                            <span class="amenity-badge">🏛️ Historic Town</span>
+                            <span class="amenity-badge">🏖️ Beaches</span>
+                            <span class="amenity-badge">⛵ Dhow Sailing</span>
+                            <span class="amenity-badge">🕌 Cultural Sites</span>
+                            <span class="amenity-badge">🐴 Donkey Rides</span>
+                            <span class="amenity-badge">🎨 Art Galleries</span>
+                        </div>
+                        <button class="btn btn-explore">Explore Hotels</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6 col-md-6 mb-4">
+                <div class="destination-card">
+                    <img src="img/watamu.png" alt="Watamu" class="destination-img">
+                    <div class="destination-content">
+                        <h3 class="destination-title">Watamu</h3>
+                        <p class="destination-subtitle">Marine National Park</p>
+                        <div class="highlight-box">
+                            <strong>Best Known For:</strong> Protected marine reserve, turtle conservation, and pristine coral reefs
+                        </div>
+                        <p class="mb-3">A tranquil coastal paradise perfect for marine life encounters, snorkeling, and eco-tourism experiences.</p>
+                        <div class="mb-3">
+                            <span class="amenity-badge">🐢 Turtle Sanctuary</span>
+                            <span class="amenity-badge">🤿 Marine Park</span>
+                            <span class="amenity-badge">🏖️ White Sand Beach</span>
+                            <span class="amenity-badge">🐟 Fishing</span>
+                            <span class="amenity-badge">🌊 Coral Gardens</span>
+                            <span class="amenity-badge">🌴 Eco-Lodges</span>
+                        </div>
+                        <button class="btn btn-explore">Explore Hotels</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="py-4 mt-5 border-top bg-white">
+        <div class="container">
+            <div class="row">
+                
+                <div class="col-md-6 text-end">
+                    <p class="text-muted">© 2025 House of Luxury, Inc</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
